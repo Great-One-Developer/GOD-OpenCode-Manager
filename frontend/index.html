@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101116">
+    <title>GOD OpenCode Manager</title>
+    <link rel="icon" type="image/png" href="../resources/icons/app.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-mark"><img src="../resources/icons/app.png" alt="G" ></div>
+                <div class="brand-text">
+                    <strong>GOD</strong>
+                    <span>OpenCode Manager</span>
+                </div>
+                <button class="icon-button sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+                    <span>×</span>
+                </button>
+            </div>
+
+            <div class="sidebar-label" data-i18n="nav.workspace">WORKSPACE</div>
+
+            <nav class="navigation">
+                <button class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+                    </span>
+                    <span data-i18n="nav.dashboard">Dashboard</span>
+                </button>
+
+                <button class="nav-item" data-page="providers">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.78.48l-.06.06h-3.4l-.02-.08a1.7 1.7 0 0 0-1.3-1.3l-.08-.02-1.7-2.94.06-.06A1.7 1.7 0 0 0 10.1 14l-.02-.08v-3.4l.08-.02a1.7 1.7 0 0 0 1.3-1.3l.02-.08 2.94-1.7.06.06a1.7 1.7 0 0 0 1.88.34l.06-.02 2.94 1.7-.02.08a1.7 1.7 0 0 0 .48 1.78l.06.06v3.4z"/></svg>
+                    </span>
+                    <span data-i18n="nav.providers">Providers</span>
+                </button>
+
+                <button class="nav-item" data-page="mcp">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>
+                    </span>
+                    <span data-i18n="nav.mcp">MCP Servers</span>
+                </button>
+
+                <button class="nav-item" data-page="plugins">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg>
+                    </span>
+                    <span data-i18n="nav.plugins">Plugins</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-label secondary-label" data-i18n="nav.system">SYSTEM</div>
+
+            <nav class="navigation">
+                <button class="nav-item" data-page="settings">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.78.48l-.06.06h-3.4l-.02-.08a1.7 1.7 0 0 0-1.3-1.3l-.08-.02-1.7-2.94.06-.06A1.7 1.7 0 0 0 10.1 14l-.02-.08v-3.4l.08-.02a1.7 1.7 0 0 0 1.3-1.3l.02-.08 2.94-1.7.06.06a1.7 1.7 0 0 0 1.88.34l.06-.02 2.94 1.7-.02.08a1.7 1.7 0 0 0 .48 1.78l.06.06v3.4z"/></svg>
+                    </span>
+                    <span data-i18n="nav.settings">Settings</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-status">
+                    <span class="status-dot" id="sidebarStatusDot"></span>
+                    <div>
+                        <strong data-i18n="status.appStatus">Application status</strong>
+                        <span id="sidebarStatusText" data-i18n="status.checking">Checking connection...</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <span>GOD OpenCode Manager</span>
+                    <span id="appVersion">—</span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-button mobile-menu-button" id="mobileMenuButton" aria-label="Open menu">
+                        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+
+                    <div class="breadcrumb">
+                        <span data-i18n="app.name">GOD Manager</span>
+                        <span class="breadcrumb-separator">/</span>
+                        <strong id="currentPageTitle" data-i18n="nav.dashboard">Dashboard</strong>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="connection-indicator" id="connectionIndicator">
+                        <span class="status-dot" id="connectionDot"></span>
+                        <span id="connectionText" data-i18n="status.checking">Checking connection...</span>
+                    </div>
+
+                    <button class="language-toggle" id="languageToggle" type="button" aria-label="Change language">
+                        <span class="language-flag" id="languageFlag">🇺🇸</span>
+                        <span id="languageLabel">English</span>
+                        <span class="language-chevron">⌄</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-area">
+
+                <!-- Dashboard -->
+                <section class="page active" id="page-dashboard">
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow" data-i18n="dashboard.eyebrow">OVERVIEW</div>
+                            <h1 data-i18n="dashboard.title">Dashboard</h1>
+                            <p data-i18n="dashboard.description">Manage your OpenCode environment from one place.</p>
+                        </div>
+                        <button class="button button-secondary" id="refreshDashboard">
+                            <span class="button-icon">↻</span>
+                            <span data-i18n="common.refresh">Refresh</span>
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <div class="stat-card-top">
+                                <span data-i18n="dashboard.providers">Configured Providers</span>
+                                <span class="stat-icon purple">◇</span>
+                            </div>
+                            <strong class="stat-value" id="providerCount">—</strong>
+                            <span class="stat-description" data-i18n="dashboard.providersHint">Available AI providers</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-card-top">
+                                <span data-i18n="dashboard.mcp">MCP Servers</span>
+                                <span class="stat-icon blue">⌘</span>
+                            </div>
+                            <strong class="stat-value" id="mcpCount">—</strong>
+                            <span class="stat-description" data-i18n="dashboard.mcpHint">Configured MCP connections</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-card-top">
+                                <span data-i18n="dashboard.plugins">Plugins</span>
+                                <span class="stat-icon orange">✳</span>
+                            </div>
+                            <strong class="stat-value" id="pluginCount">—</strong>
+                            <span class="stat-description" data-i18n="dashboard.pluginsHint">OpenCode plugin entries</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-card-top">
+                                <span data-i18n="dashboard.backups">Backups</span>
+                                <span class="stat-icon green">▤</span>
+                            </div>
+                            <strong class="stat-value" id="backupCount">—</strong>
+                            <span class="stat-description" data-i18n="dashboard.backupsHint">Available configuration backups</span>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <section class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h2 data-i18n="dashboard.quickActions">Quick Actions</h2>
+                                    <p data-i18n="dashboard.quickActionsHint">Common configuration tasks</p>
+                                </div>
+                            </div>
+
+                            <div class="quick-actions">
+                                <button class="quick-action" data-action="add-provider">
+                                    <span class="quick-action-icon purple">＋</span>
+                                    <span>
+                                        <strong data-i18n="dashboard.addProvider">Add Provider</strong>
+                                        <small data-i18n="dashboard.addProviderHint">Connect an AI provider</small>
+                                    </span>
+                                    <span class="quick-action-arrow">›</span>
+                                </button>
+
+                                <button class="quick-action" data-action="add-mcp">
+                                    <span class="quick-action-icon blue">＋</span>
+                                    <span>
+                                        <strong data-i18n="dashboard.addMcp">Add MCP Server</strong>
+                                        <small data-i18n="dashboard.addMcpHint">Configure a new MCP server</small>
+                                    </span>
+                                    <span class="quick-action-arrow">›</span>
+                                </button>
+
+                                <button class="quick-action" data-page="settings">
+                                    <span class="quick-action-icon orange">⚙</span>
+                                    <span>
+                                        <strong data-i18n="dashboard.openSettings">Open Settings</strong>
+                                        <small data-i18n="dashboard.openSettingsHint">Review application information</small>
+                                    </span>
+                                    <span class="quick-action-arrow">›</span>
+                                </button>
+                            </div>
+                        </section>
+
+                        <section class="panel opencode-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h2 data-i18n="dashboard.environment">OpenCode Environment</h2>
+                                    <p data-i18n="dashboard.environmentHint">Detected application information</p>
+                                </div>
+                                <span class="panel-symbol">⌘</span>
+                            </div>
+
+                            <div class="info-list">
+                                <div class="info-row">
+                                    <span data-i18n="dashboard.opencodeVersion">OpenCode Version</span>
+                                    <strong id="opencodeVersion">—</strong>
+                                </div>
+                                <div class="info-row">
+                                    <span data-i18n="dashboard.executable">Executable</span>
+                                    <strong class="info-value" id="opencodeExecutable">—</strong>
+                                </div>
+                                <div class="info-row">
+                                    <span data-i18n="dashboard.configFile">Configuration File</span>
+                                    <strong class="info-value" id="configFilePath">—</strong>
+                                </div>
+                            </div>
+
+                            <div class="environment-note" id="environmentNote" data-i18n="dashboard.environmentWaiting">
+                                Waiting for the desktop application connection.
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+                <!-- Providers -->
+                <section class="page" id="page-providers">
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow" data-i18n="providers.eyebrow">AI CONNECTIONS</div>
+                            <h1 data-i18n="providers.title">Providers</h1>
+                            <p data-i18n="providers.description">Manage AI providers configured in OpenCode.</p>
+                        </div>
+                        <button class="button button-primary" id="addProviderButton">
+                            <span>＋</span>
+                            <span data-i18n="providers.add">Add Provider</span>
+                        </button>
+                    </div>
+
+                    <section class="panel table-panel">
+                        <div class="table-toolbar">
+                            <div>
+                                <h2 data-i18n="providers.listTitle">Your Providers</h2>
+                                <p data-i18n="providers.listHint">Provider settings are stored in your OpenCode configuration.</p>
+                            </div>
+                            <button class="button button-ghost button-small" id="refreshProviders" data-i18n="common.refresh">Refresh</button>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="providers.colName">Provider</th>
+                                        <th data-i18n="providers.colModel">Model</th>
+                                        <th data-i18n="providers.colBaseUrl">Base URL</th>
+                                        <th data-i18n="common.actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="providersTableBody">
+                                    <tr><td colspan="4" class="table-message" data-i18n="common.loading">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <!-- MCP -->
+                <section class="page" id="page-mcp">
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow" data-i18n="mcp.eyebrow">INTEGRATIONS</div>
+                            <h1 data-i18n="mcp.title">MCP Servers</h1>
+                            <p data-i18n="mcp.description">Manage local and remote Model Context Protocol servers.</p>
+                        </div>
+                        <button class="button button-primary" id="addMcpButton">
+                            <span>＋</span>
+                            <span data-i18n="mcp.add">Add MCP Server</span>
+                        </button>
+                    </div>
+
+                    <section class="panel table-panel">
+                        <div class="table-toolbar">
+                            <div>
+                                <h2 data-i18n="mcp.listTitle">Configured Servers</h2>
+                                <p data-i18n="mcp.listHint">Review your available MCP connections.</p>
+                            </div>
+                            <button class="button button-ghost button-small" id="refreshMcp" data-i18n="common.refresh">Refresh</button>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="mcp.colName">Server</th>
+                                        <th data-i18n="mcp.colType">Type</th>
+                                        <th data-i18n="mcp.colAddress">Command / URL</th>
+                                        <th data-i18n="common.actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mcpTableBody">
+                                    <tr><td colspan="4" class="table-message" data-i18n="common.loading">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <!-- Plugins -->
+<section class="page" id="page-plugins">
+    <div class="page-heading">
+        <div>
+            <span class="eyebrow" data-i18n="plugins.eyebrow">EXTENSIONS</span>
+            <h1 data-i18n="plugins.title">Plugins</h1>
+            <p data-i18n="plugins.description">
+                Manage package and local plugins registered in OpenCode.
+            </p>
+        </div>
+
+        <button class="button button-primary" id="addPluginButton" type="button">
+            <span class="button-icon">＋</span>
+            <span data-i18n="plugins.add">Add Plugin</span>
+        </button>
+    </div>
+
+    <div class="panel table-panel">
+        <div class="table-toolbar">
+            <div>
+                <h2 data-i18n="plugins.registered">Registered Plugins</h2>
+                <p data-i18n="plugins.registeredHint">
+                    Plugin entries from your OpenCode configuration.
+                </p>
+            </div>
+
+            <button
+                class="button button-ghost button-small"
+                id="refreshPluginsButton"
+                type="button"
+            >
+                <span>↻</span>
+                <span data-i18n="common.refresh">Refresh</span>
+            </button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-i18n="plugins.name">Plugin</th>
+                        <th data-i18n="plugins.type">Type</th>
+                        <th data-i18n="plugins.source">Package / Path</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="pluginsTableBody">
+                    <tr>
+                        <td colspan="4" class="table-message">
+                            Loading...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+                <!-- Settings -->
+                <section class="page" id="page-settings">
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow" data-i18n="settings.eyebrow">PREFERENCES</div>
+                            <h1 data-i18n="settings.title">Settings</h1>
+                            <p data-i18n="settings.description">Application preferences and environment information.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <section class="panel settings-card">
+                            <div class="panel-heading">
+                                <div>
+                                    <h2 data-i18n="settings.appearance">Appearance & Language</h2>
+                                    <p data-i18n="settings.appearanceHint">Choose the language used throughout the application.</p>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div>
+                                    <strong data-i18n="settings.language">Interface Language</strong>
+                                    <span data-i18n="settings.languageHint">The layout direction changes automatically with the selected language.</span>
+                                </div>
+                                <button class="language-toggle settings-language-toggle" id="settingsLanguageToggle" type="button">
+                                    <span class="language-flag" id="settingsLanguageFlag">🇺🇸</span>
+                                    <span id="settingsLanguageLabel">English</span>
+                                </button>
+                            </div>
+                        </section>
+
+                        <section class="panel settings-card">
+                            <div class="panel-heading">
+                                <div>
+                                    <h2 data-i18n="settings.environment">Application Environment</h2>
+                                    <p data-i18n="settings.environmentHint">Information detected by the desktop application.</p>
+                                </div>
+                            </div>
+
+                            <div class="info-list">
+                                <div class="info-row">
+                                    <span data-i18n="settings.appVersion">Manager Version</span>
+                                    <strong id="settingsAppVersion">—</strong>
+                                </div>
+                                <div class="info-row">
+                                    <span data-i18n="settings.opencodeVersion">OpenCode Version</span>
+                                    <strong id="settingsOpenCodeVersion">—</strong>
+                                </div>
+                                <div class="info-row">
+                                    <span data-i18n="settings.configDirectory">Configuration Directory</span>
+                                    <strong class="info-value" id="settingsConfigDirectory">—</strong>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+            </div>
+
+            <footer class="main-footer">
+                <span>GOD OpenCode Manager</span>
+                <span data-i18n="footer.tagline">A simpler way to manage OpenCode.</span>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Provider Modal -->
+    <div class="modal-backdrop" id="providerModal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="providerModalTitle">
+            <div class="modal-header">
+                <div>
+                    <div class="eyebrow" data-i18n="providers.modalEyebrow">NEW CONNECTION</div>
+                    <h2 id="providerModalTitle" data-i18n="providers.modalTitle">Add Provider</h2>
+                </div>
+                <button class="icon-button modal-close" data-close-modal aria-label="Close">×</button>
+            </div>
+
+            <form id="providerForm">
+                <label class="form-field">
+                    <span data-i18n="providers.fieldId">Provider ID</span>
+                    <input id="providerIdInput" name="provider_id" type="text" placeholder="my-provider" required maxlength="48">
+                    <small data-i18n="providers.fieldIdHint">Use lowercase letters, numbers, hyphens or underscores.</small>
+                </label>
+
+                <label class="form-field">
+                    <span data-i18n="providers.fieldName">Display Name</span>
+                    <input name="name" type="text" placeholder="My AI Provider" required>
+                </label>
+
+                <label class="form-field">
+                    <span data-i18n="providers.fieldBaseUrl">Base URL</span>
+                    <input name="base_url" type="url" placeholder="https://api.example.com/v1" required>
+                </label>
+
+                <!-- Provider Models -->
+<div class="form-group form-field">
+    <label>Models</label>
+
+    <div id="provider-models-list">
+
+        <div class="provider-model-item">
+            <div class="model-item-header">
+                <strong class="model-item-title">Model 1</strong>
+
+                <button
+                    type="button"
+                    class="remove-model-btn"
+                    onclick="removeProviderModel(this)"
+                    title="Remove Model"
+                >
+                    <i class="icon-trash"></i>
+                </button>
+            </div>
+            <br>
+
+            <input
+                type="text"
+                name="model_names[]"
+                placeholder="Model Name"
+                required
+            >
+
+            <input
+                type="text"
+                name="model_ids[]"
+                placeholder="Model ID"
+                required
+            >
+        </div>
+
+    </div>
+
+    <button
+        type="button"
+        id="add-provider-model"
+        class="btn btn-secondary button button-primary"
+    >
+        + Add Model
+    </button>
+</div>
+                <!-- <label class="form-field">
+                    <span data-i18n="providers.fieldModel">Model ID</span>
+                    <input name="model_id" type="text" placeholder="model-name" required>
+                </label> -->
+
+                <label class="form-field">
+                    <span data-i18n="providers.fieldApiEnv">API Key Environment Variable</span>
+                    <input name="api_key" type="text" placeholder="MY_PROVIDER_API_KEY">
+                    <small data-i18n="providers.fieldApiEnvHint">The current provider manager stores the environment variable name, not the secret value.</small>
+                </label>
+
+                <div class="form-error" id="providerFormError" role="alert"></div>
+
+                <div class="modal-actions">
+                    <button type="button" class="button button-secondary" data-close-modal data-i18n="common.cancel">Cancel</button>
+                    <button type="submit" class="button button-primary" id="saveProviderButton" data-i18n="providers.save">Save Provider</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MCP Modal -->
+    <div class="modal-backdrop" id="mcpModal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mcpModalTitle">
+            <div class="modal-header">
+                <div>
+                    <div class="eyebrow" data-i18n="mcp.modalEyebrow">NEW INTEGRATION</div>
+                    <h2 id="mcpModalTitle" data-i18n="mcp.modalTitle">Add MCP Server</h2>
+                </div>
+                <button class="icon-button modal-close" data-close-modal aria-label="Close">×</button>
+            </div>
+
+            <form id="mcpForm">
+                <label class="form-field">
+                    <span data-i18n="mcp.fieldId">Server ID</span>
+                    <input name="server_id" type="text" placeholder="my-mcp-server" required maxlength="48">
+                </label>
+
+                <label class="form-field">
+                    <span data-i18n="mcp.fieldName">Display Name</span>
+                    <input name="name" type="text" placeholder="My MCP Server" required>
+                </label>
+
+                <label class="form-field">
+                    <span data-i18n="mcp.fieldType">Server Type</span>
+                    <select name="type" id="mcpTypeSelect">
+                        <option value="local" data-i18n="mcp.local">Local</option>
+                        <option value="remote" data-i18n="mcp.remote">Remote</option>
+                    </select>
+                </label>
+
+                <div id="mcpLocalFields">
+                    <label class="form-field">
+                        <span data-i18n="mcp.fieldCommand">Command (JSON array)</span>
+                        <textarea name="command" rows="3" placeholder='["npx", "-y", "some-mcp-package"]'></textarea>
+                        <small data-i18n="mcp.fieldCommandHint">Enter the command and its arguments as a JSON array.</small>
+                    </label>
+                </div>
+
+                <div id="mcpRemoteFields" hidden>
+                    <label class="form-field">
+                        <span data-i18n="mcp.fieldUrl">Server URL</span>
+                        <input name="url" type="url" placeholder="https://mcp.example.com">
+                    </label>
+                </div>
+
+                <div class="form-error" id="mcpFormError" role="alert"></div>
+
+                <div class="modal-actions">
+                    <button type="button" class="button button-secondary" data-close-modal data-i18n="common.cancel">Cancel</button>
+                    <button type="submit" class="button button-primary" id="saveMcpButton" data-i18n="mcp.save">Save Server</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Plugin Modal -->
+    <div class="modal-backdrop" id="pluginModal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pluginModalTitle">
+            <div class="modal-header">
+                <div>
+                    <div class="eyebrow" data-i18n="plugins.modalEyebrow">NEW EXTENSION</div>
+                    <h2 id="pluginModalTitle" data-i18n="plugins.modalTitle">Add Plugin</h2>
+                </div>
+                <button class="icon-button modal-close" data-close-modal type="button" aria-label="Close">×</button>
+            </div>
+
+            <form id="pluginForm">
+                <div class="plugin-type-switch" role="group" aria-label="Plugin type">
+                    <button type="button" class="plugin-type-option active" data-plugin-type="package" data-i18n="plugins.packageType">Package</button>
+                    <button type="button" class="plugin-type-option" data-plugin-type="local" data-i18n="plugins.localType">Local folder</button>
+                </div>
+
+                <div id="pluginPackageFields">
+                    <label class="form-field">
+                        <span data-i18n="plugins.packageLabel">Package name</span>
+                        <input id="pluginPackageInput" name="package" type="text" placeholder="@company/plugin or my-plugin" autocomplete="off">
+                        <small data-i18n="plugins.packageHint">Enter an npm package name, including a scoped package if needed.</small>
+                    </label>
+                </div>
+
+                <div id="pluginLocalFields" hidden>
+                    <label class="form-field">
+                        <span data-i18n="plugins.folderPath">Plugin folder path</span>
+                        <input id="pluginFolderPath" name="folder_path" type="text" placeholder="C:\\path\\to\\plugin" autocomplete="off">
+                    </label>
+                    <div class="plugin-folder-actions">
+                        <button type="button" class="button button-secondary" id="browsePluginFolder" data-i18n="plugins.browse">Choose Folder</button>
+                        <button type="button" class="button button-ghost" id="openPluginFolder" data-i18n="plugins.openFolder">Open OpenCode Plugin Folder</button>
+                    </div>
+                </div>
+
+                <div class="form-error" id="pluginFormError" role="alert"></div>
+
+                <div class="modal-actions">
+                    <button type="button" class="button button-secondary" data-close-modal data-i18n="common.cancel">Cancel</button>
+                    <button type="submit" class="button button-primary" id="savePluginButton" data-i18n="plugins.save">Add Plugin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

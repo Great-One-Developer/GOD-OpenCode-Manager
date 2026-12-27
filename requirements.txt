@@ -1,0 +1,25 @@
+
+
+```text
+# ==========================================
+# GOD OpenCode Manager
+# Python Dependencies
+# ==========================================
+
+# Minimum Python Version: 3.12
+
+# ------------------------------------------
+# Runtime Dependencies
+# ------------------------------------------
+
+# Desktop WebView Interface
+pywebview>=5.4,<7
+
+# ------------------------------------------
+# Development and Packaging Dependencies
+# ------------------------------------------
+
+# Windows Executable Packaging
+pyinstaller>=6.11,<7
+```
+
