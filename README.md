@@ -44,6 +44,13 @@ To run the application from source:
 - Windows 10 or later.
 - Python 3.12 or later.
 - OpenCode CLI installed for testing OpenCode integration.
+---
+
+## License
+
+GOD OpenCode Manager is proprietary software. Its product-specific terms are defined in the [LICENSE](LICENSE) file and governed by the GOD Software Access License (GOD-SAL), Version 1.1. Public availability of the source code does not grant unrestricted reuse, redistribution, or modification rights.
+
+Third-party components remain subject to their respective licenses. See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) for the dependency inventory and distribution qualifications.
 
 ---
 
