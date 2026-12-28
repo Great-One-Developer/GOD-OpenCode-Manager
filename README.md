@@ -1,140 +1,185 @@
-
 # GOD OpenCode Manager
 
-A desktop application for managing OpenCode configurations through a modern graphical interface.
+A desktop application for managing OpenCode configurations, providers, MCP servers, plugins, and application settings through a unified graphical interface.
 
-## Overview
+**GOD OpenCode Manager (GOD OCM)** is a Windows desktop application developed by Great One Developer (GOD) to make OpenCode environment management easier and more accessible.
 
-**GOD OpenCode Manager** is a Windows desktop application developed by Great One Developer (GOD). It provides a graphical interface for managing OpenCode configurations without manually editing JSON configuration files.
-The application combines a Python backend with a web-based frontend running inside a native desktop window.
+---
 
 ## Features
 
-* **Provider Management** — Manage AI providers and their configuration.
-* **MCP Management** — Manage local and remote MCP servers.
-* **Plugin Management** — Add and remove OpenCode plugins.
-* **Settings Management** — View and modify supported application settings.
-* **Configuration Management** — Read, update, and save OpenCode configurations.
-* **Backup Management** — Create and manage configuration backups.
-* **Security** — Security utilities and Windows DPAPI support for sensitive information.
-* **Desktop Interface** — Modern graphical interface built with HTML, CSS, and JavaScript.
-* **Windows Integration** — Custom application icon and native desktop window.
+- **Provider Management:** Manage AI providers and their configuration.
+- **MCP Management:** Manage Model Context Protocol server configurations.
+- **Plugin Management:** Manage OpenCode plugins.
+- **Settings Management:** Access and manage application settings.
+- **Configuration Backup:** Create and restore configuration backups.
+- **Secure Storage:** Protect sensitive configuration values using Windows security capabilities.
+- **Bilingual Interface:** English and Persian interface support.
+- **Desktop Interface:** A graphical interface built with HTML, CSS, and JavaScript.
 
-## Technology Stack
+---
 
-|
-|
-|
+## Requirements
 
-Technology
-Purpose
-Python 3
-Backend application
-PyWebView
-Native desktop window
-HTML
-Frontend structure
-CSS
-Frontend styling
-JavaScript
-Frontend functionality
-PyInstaller
-Executable packaging
-Windows API
-Windows-specific integration
+### For Windows Users
+
+To use the packaged desktop application:
+
+- Windows 10 or later.
+- OpenCode CLI installed on your system.
+- OpenCode CLI should be accessible through your system PATH.
+
+**Python is not required** to run the packaged Windows executable.
+
+OpenCode CLI is a separate prerequisite and must be installed by the user.
+
+Official OpenCode installation guide:
+
+https://opencode.ai/docs/
+
+### For Developers
+
+To run the application from source:
+
+- Windows 10 or later.
+- Python 3.12 or later.
+- OpenCode CLI installed for testing OpenCode integration.
+
+---
+
+## Download and Installation
+
+### Option 1: Download the Windows Executable
+
+1. Open the [Releases](https://github.com/Great-One-Developer/GOD-OpenCode-Manager/releases) page.
+2. Download `GOD_OCM.exe`.
+3. Make sure OpenCode CLI is installed.
+4. Run `GOD_OCM.exe`.
+
+No separate Python installation is required.
+
+### Option 2: Download the ZIP Package
+
+1. Open the [Releases](https://github.com/Great-One-Developer/GOD-OpenCode-Manager/releases) page.
+2. Download `GOD_OCM.zip`.
+3. Extract the archive.
+4. Run the application executable.
+5. Make sure OpenCode CLI is installed on your system.
+
+---
+
+## Running from Source
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Great-One-Developer/GOD-OpenCode-Manager.git
+cd GOD-OpenCode-Manager
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+On Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application:
+
+```bash
+python app/main.py
+```
+
+---
 
 ## Project Structure
 
-```
+```text
 GOD-OpenCode-Manager/
 │
 ├── app/
-│   ├── main.py
-│   │
-│   ├── core/
-│   │   ├── config_manager.py
-│   │   ├── opencode_detector.py
-│   │   ├── backup_manager.py
-│   │   └── security.py
-│   │
 │   ├── api/
-│   │   └── bridge.py
-│   │
+│   ├── core/
 │   └── modules/
-│       ├── providers/
 │       ├── mcp/
 │       ├── plugins/
+│       ├── providers/
 │       └── settings/
 │
 ├── frontend/
-│   ├── index.html
 │   ├── css/
 │   ├── js/
-│   ├── components/
-│   └── pages/
+│   └── index.html
 │
 ├── resources/
 │   ├── icons/
-│   │   └── app.ico
 │   └── images/
-│       └── backgrounds/
-│
-├── tests/
-│
-├── build/
 │
 ├── requirements.txt
 └── README.md
 ```
 
-## Requirements
+---
 
-* Windows 10 or later.
-* Python 3.12 or newer.
-* pip.
-* OpenCode CLI installed and accessible for configuration management.
+## Technology Stack
 
-## Installation
+- **Python:** Application backend.
+- **PyWebView:** Desktop application interface integration.
+- **HTML5:** Interface structure.
+- **CSS3:** Interface styling.
+- **JavaScript:** Frontend functionality.
+- **PyInstaller:** Windows executable packaging.
 
-Clone or download the project and open PowerShell in the project root directory.
-Install the required dependencies:
-
-```
-python -m pip install -r requirements.txt
-```
-
-## Running the Application
-
-Start the application using:
-
-```
-python app/main.py
-```
-
-## Configuration
-
-GOD OpenCode Manager detects the OpenCode configuration location and provides an interface for managing supported configuration sections.
-Configuration changes are handled through the application's backend and configuration manager.
-The application also provides backup functionality to help preserve and restore previous configurations.
+---
 
 ## Security
 
-The application includes security utilities for handling sensitive information.
-Windows Data Protection API (DPAPI) support is provided for protecting supported sensitive data on Windows.
-Protected data may be tied to the Windows user account and machine context.
+GOD OpenCode Manager includes mechanisms for protecting sensitive configuration values.
 
-## Packaging
+Sensitive information should not be committed to public repositories.
 
-The application can be packaged as a Windows executable using PyInstaller.
-Packaging configuration must include the required frontend and resource directories, as well as the necessary runtime dependencies.
-The final executable distribution will be tested separately before release.
+The application uses Windows security capabilities for protecting stored secrets.
+
+---
 
 ## Development Status
 
-GOD OpenCode Manager is developed by **Great One Developer (GOD)**.
-The application is under active development. Features, compatibility, and packaging are subject to testing and improvement.
+GOD OpenCode Manager is under active development.
+
+Version `1.0.0` is the initial public release.
+
+The current release provides the desktop application and its core management interface. Some functionality depends on a properly installed and configured OpenCode CLI environment.
+
+---
 
 ## License
 
-License information has not yet been specified.
+No open-source license has been assigned to this repository yet.
 
+Until a license is added, the source code is publicly accessible, but reuse, redistribution, and modification are not automatically granted.
+
+---
+
+## About GOD
+
+**Great One Developer (GOD)** is a software development and AI-focused group working on building practical software products and development tools.
+
+GOD OpenCode Manager is one of its projects.
+
+- GitHub Organization: https://github.com/Great-One-Developer
+- Repository: https://github.com/Great-One-Developer/GOD-OpenCode-Manager
+
+---
+
+**Developed by Great One Developer (GOD)**
