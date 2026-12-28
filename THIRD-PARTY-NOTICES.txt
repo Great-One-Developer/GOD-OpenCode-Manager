@@ -1,0 +1,152 @@
+# GOD OpenCode Manager — Third-Party Notices
+
+**Document Status:** Draft — Pending Final EXE Distribution Audit  
+**Product:** GOD OpenCode Manager  
+**Audit Environment:** Python 3.12 on Windows  
+**Dependency Inventory:** Environment inspection performed on 28 December 2026
+
+---
+
+## 1. Purpose and Scope
+
+This document identifies third-party software packages and external components found during the dependency inspection of the GOD OpenCode Manager development and packaging environment.
+
+The inventory is based on the inspected Python 3.12 environment and the dependency trees of `pywebview` and `PyInstaller`.
+
+**Important distribution qualification:**
+
+The presence of a package in the inspected Python environment does not, by itself, prove that the package is included in the final distributed EXE.
+
+The final bundled components must be verified against the actual production build, its PyInstaller analysis output, and the contents of the resulting distribution.
+
+Accordingly, this document distinguishes runtime dependencies, build-time dependencies, and external prerequisites.
+
+## 2. Runtime Dependency Candidates
+
+The following packages were identified in the dependency tree of `pywebview==6.2.1`.
+
+Their inclusion in the final EXE remains subject to the actual packaging configuration.
+
+| Package | Inspected Version | License |
+|---|---:|---|
+| pywebview | 6.2.1 | BSD 3-Clause |
+| pythonnet | 3.1.0 | MIT |
+| clr_loader | 0.3.1 | MIT |
+| cffi | 2.0.0 | MIT-0 |
+| pycparser | 2.22 | BSD-3-Clause |
+| proxy_tools | 0.1.0 | MIT |
+| bottle | 0.13.4 | MIT |
+| typing_extensions | 4.16.0 | PSF-2.0 |
+
+These packages were identified through the installed dependency tree. The exact set required by a particular installation or build may vary according to platform, Python version, backend selection, and packaging configuration.
+
+## 3. Build-Time and Packaging Dependencies
+
+The following packages were identified in the dependency tree of `PyInstaller==6.15.0`.
+
+They are packaging and build-environment dependencies, not automatically runtime dependencies of the distributed application.
+
+| Package | Inspected Version | License |
+|---|---:|---|
+| PyInstaller | 6.15.0 | GPL-2.0-or-later with the PyInstaller special exception |
+| setuptools | 80.9.0 | MIT |
+| altgraph | 0.17.4 | MIT |
+| pefile | 2023.2.7 | MIT |
+| pywin32-ctypes | 0.2.3 | BSD-3-Clause |
+| pyinstaller-hooks-contrib | 2025.8 | File-specific licensing |
+| packaging | 25.0 | Apache-2.0 OR BSD-2-Clause |
+
+### 3.1 PyInstaller Special Exception
+
+PyInstaller is distributed under GPL-2.0-or-later with a special exception that permits the use of PyInstaller to build and distribute applications that are not themselves licensed under the GPL, including proprietary and commercial applications.
+
+The applicable PyInstaller license and exception must be preserved and reviewed in accordance with the actual PyInstaller version used for the build.
+
+### 3.2 pyinstaller-hooks-contrib
+
+The licensing of this package depends on the individual file:
+
+- Standard hooks and ordinary package files are generally licensed under GPL-2.0-or-later.
+- Runtime hooks located in the runtime-hooks directory are licensed under Apache-2.0.
+
+The license of a particular hook must be determined from that file's applicable license header and the package's license documentation.
+
+The presence of the package in the build environment does not establish that every hook is included in the distributed application.
+
+## 4. External Prerequisites and Separately Managed Software
+
+The following software or components are referenced by the application environment but must not automatically be classified as Python package dependencies distributed by GOD.
+
+### 4.1 OpenCode CLI
+
+OpenCode CLI is an external prerequisite used by the application.
+
+Its installation, distribution, licensing, and use are governed by the terms established by its respective rights holders.
+
+GOD OpenCode Manager does not claim ownership of OpenCode CLI.
+
+Users may need to install and maintain OpenCode CLI separately, depending on the product release and deployment instructions.
+
+### 4.2 Microsoft Edge WebView2 Runtime
+
+Microsoft Edge WebView2 Runtime is an external runtime prerequisite for applicable webview configurations.
+
+It is a Microsoft component and remains subject to Microsoft's applicable terms and licensing.
+
+Its presence on a user's system must not be interpreted as proof that GOD distributes or owns it.
+
+### 4.3 @ai-sdk/openai-compatible
+
+The identifier `@ai-sdk/openai-compatible` appears in the application's provider configuration as an OpenCode provider-related identifier.
+
+It was not identified as a direct Python package dependency of GOD OpenCode Manager.
+
+It must not be listed as a bundled Python dependency solely because the identifier appears in the application configuration.
+
+Its actual role and licensing obligations must be assessed separately if a future release directly distributes or incorporates the corresponding software package.
+
+## 5. Python Standard Library and Operating System Components
+
+Python Standard Library modules and Windows operating system APIs are not listed as separately installed third-party Python packages in this inventory.
+
+Their presence in the application does not make them independently licensed GOD components.
+
+Any separately redistributed runtime binaries or system components must be assessed according to their own applicable terms.
+
+## 6. Distribution and Compliance Requirements
+
+For each public release of GOD OpenCode Manager:
+
+1. The actual distribution must be inspected to identify bundled Python packages, native libraries, runtime hooks, and other third-party materials.
+2. The final dependency inventory must distinguish bundled components from external prerequisites and build-only tools.
+3. Applicable third-party copyright and license notices must be preserved.
+4. Required license texts and notices must accompany the distribution where required by the applicable licenses.
+5. Any source-disclosure, attribution, redistribution, or other license obligations must be reviewed individually.
+6. Package versions and license information must be updated when dependencies change.
+7. No third-party component may be represented as owned by GOD unless the relevant rights have actually been acquired.
+
+The final EXE audit must use the actual release artifact and its corresponding build records. The development environment alone is not sufficient evidence of the final distribution contents.
+
+## 7. License References
+
+The following official project sources provide license and package information:
+
+- pywebview: https://github.com/r0x0r/pywebview
+- Python.NET: https://github.com/pythonnet/pythonnet
+- clr_loader: https://github.com/pythonnet/clr-loader
+- CFFI: https://github.com/python-cffi/cffi
+- pycparser: https://github.com/eliben/pycparser
+- proxy_tools: https://pypi.org/project/proxy-tools/
+- Bottle: https://github.com/bottlepy/bottle
+- typing_extensions: https://github.com/python/typing_extensions
+- PyInstaller: https://github.com/pyinstaller/pyinstaller
+- setuptools: https://github.com/pypa/setuptools
+- altgraph: https://github.com/ronaldoussoren/altgraph
+- pefile: https://github.com/erocarrera/pefile
+- pywin32-ctypes: https://github.com/enthought/pywin32-ctypes
+- pyinstaller-hooks-contrib: https://github.com/pyinstaller/pyinstaller-hooks-contrib
+- packaging: https://github.com/pypa/packaging
+
+---
+
+**End of GOD OpenCode Manager — Third-Party Notices**
