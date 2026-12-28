@@ -1,0 +1,183 @@
+# GOD OpenCode Manager — Proprietary Software License
+
+**Version:** 0.3  
+**Document Status:** Draft — Final Review  
+**Last Updated:** 28 December 2026  
+**Copyright Holder:** Yousef Yousefi  
+**Product:** GOD OpenCode Manager  
+**Project / Brand:** Great One Developer (GOD)  
+**Governing Framework:** GOD Software Access License (GOD-SAL), Version 1.1
+
+---
+
+## 1. License and Copyright Notice
+
+GOD OpenCode Manager (the **"Software"**) is an independently developed proprietary software product.
+
+Copyright © 2026 Yousef Yousefi. All rights reserved, to the extent of the rights legally owned or controlled by the copyright holder.
+
+The Software is provided under this Product-Specific Proprietary Software License and the applicable provisions of the GOD Software Access License (GOD-SAL), Version 1.0.
+
+The Software is not released under an Open Source license merely because its source code is publicly accessible.
+
+Third-party components, dependencies, and separately licensed materials are excluded from the Software's proprietary license to the extent that their respective rights belong to other parties.
+
+## 2. Relationship with GOD-SAL
+
+2.1. This document supplements GOD-SAL Version 1.0 and establishes the product-specific permissions and restrictions applicable to GOD OpenCode Manager.
+
+2.2. GOD-SAL remains the governing general framework. This document specifies the permissions granted for this particular Software.
+
+2.3. If a provision of this document conflicts with GOD-SAL, the product-specific provision governs only to the extent that GOD-SAL expressly permits product-specific terms to vary or supplement its general provisions.
+
+2.4. Nothing in this document transfers ownership of the Software or grants rights beyond those actually owned or lawfully controlled by the relevant rights holder.
+
+2.5. Third-party components remain subject to their own licenses and terms. This document does not override or restrict independent permissions granted by their respective licensors.
+
+## 3. Public Source Code Availability and Acceptance
+
+3.1. The Software's source code may be publicly accessible through its official repository for inspection, study, evaluation, and the limited uses expressly permitted by this document.
+
+3.2. Public access to the repository does not constitute an unrestricted license, a public-domain dedication, or permission to redistribute or commercially exploit the Software.
+
+3.3. Access to or use of the Software is subject to acceptance of this document and GOD-SAL in the manner required by Section 4 of GOD-SAL.
+
+3.4. This document becomes effective for a particular Licensee only when the applicable acceptance requirements have been fulfilled.
+
+## 4. Permitted Access and Personal Use
+
+4.1. Subject to this document, the Licensee receives a limited, non-exclusive, non-transferable, and non-sublicensable permission to:
+
+- Access and run the Software for personal purposes.
+- Study and inspect the source code.
+- Evaluate the Software's functionality and implementation.
+- Use the Software privately for non-commercial purposes.
+- Learn from the Software's implementation and technical structure.
+
+4.2. Personal Use means private, individual, non-organizational, and non-commercial use.
+
+4.3. This permission does not include using the Software to provide services to clients, operate an organization's workflows, support a commercial activity, or generate revenue.
+
+4.4. The Software is provided without a usage fee for the limited personal permissions described in this document. Free availability does not expand the scope of the granted permissions.
+
+## 5. GitHub Forks
+
+5.1. The Licensee may create a GitHub fork or another private copy of the Software for:
+
+- Personal maintenance.
+- Study and inspection.
+- Technical evaluation and experimentation.
+- Personal, non-commercial use.
+
+5.2. A fork must remain within the permissions granted by this document and GOD-SAL.
+
+5.3. Creating a fork does not transfer ownership or grant permission to publish, distribute, sell, sublicense, or commercially exploit that fork.
+
+5.4. Any public distribution or publication of a fork or modified version requires prior written authorization from the rights holder, unless an independent third-party license grants the relevant permission for the particular material.
+
+## 6. Restricted Activities
+
+Unless expressly authorized in writing, the Licensee must not:
+
+- Sell, license, sublicense, or commercially exploit the Software or a modified version.
+- Publish or distribute an independent product derived from the Software.
+- Redistribute modified source code or compiled versions as an independent release.
+- Present a modified version as an official GOD release.
+- Remove, falsify, or conceal copyright, licensing, or ownership notices.
+- Claim ownership of the original Software or its protected portions.
+- Grant other persons rights exceeding those granted under this document.
+- Use the Software in organizational or client-facing activities without the required authorization.
+- Use GOD's branding in a manner that suggests endorsement, sponsorship, or official affiliation without permission.
+
+Nothing in this section restricts rights independently granted by applicable third-party licenses.
+
+## 7. Commercial and Organizational Use
+
+7.1. Commercial and Organizational Use is not included in the standard personal-use permission.
+
+7.2. Any use within, for, or on behalf of a company, institution, business, team, client, or other organized body requires prior written authorization.
+
+7.3. Commercial licensing may be granted on a case-by-case basis.
+
+7.4. The rights holder may establish specific conditions for an approved use, including scope, duration, attribution, payment, collaboration, support, or other agreed terms.
+
+7.5. A request for permission, an unanswered message, or public availability of the repository does not constitute authorization.
+
+## 8. Modifications and Derivative Works
+
+8.1. The Licensee may privately modify the Software for personal learning, experimentation, evaluation, maintenance, and non-commercial personal use.
+
+8.2. Private modifications do not transfer ownership of the original Software or grant unrestricted rights in any protected portion.
+
+8.3. Publishing, distributing, selling, sublicensing, or commercially exploiting a modified version requires prior written authorization, except to the extent an independent third-party license grants the relevant rights.
+
+8.4. The Licensee is responsible for clearly distinguishing personal modifications from official GOD releases.
+
+8.5. The Licensee is not required by this document to publish or contribute private modifications back to the original repository.
+
+8.6. Independent implementations that do not copy or incorporate protected expression from the Software are not automatically covered by this license merely because they implement similar general ideas or functionality.
+
+## 9. GOD Name, Attribution, and Branding
+
+9.1. This document does not grant permission to use GOD's name, logo, visual identity, or other branding to identify, promote, or brand an independent product or modified release.
+
+9.2. Factual and non-misleading attribution identifying the original Software and its rights holder is permitted.
+
+9.3. A suitable attribution is:
+
+"Based on GOD OpenCode Manager, originally developed by Yousef Yousefi under the Great One Developer (GOD) project."
+
+9.4. Attribution must not imply endorsement, sponsorship, partnership, or official affiliation unless separately authorized in writing.
+
+9.5. Existing copyright, authorship, and licensing notices must not be removed or falsified.
+
+## 10. Intellectual Property and Third-Party Components
+
+10.1. The original Software's protected elements remain subject to the rights of their respective rights holders.
+
+10.2. Third-party components are not licensed under this document. They remain subject to their own licenses, notices, and terms.
+
+10.3. The applicable third-party license information must be provided in the accompanying THIRD-PARTY-NOTICES document or other appropriate distribution documentation.
+
+10.4. The Licensee is responsible for complying with applicable third-party terms when using or redistributing those components.
+
+10.5. Nothing in this document restricts permissions independently granted by a third-party license.
+
+10.6. This document does not claim ownership of Python, Windows, Microsoft components, OpenCode, or other third-party technologies used by or alongside the Software.
+
+## 11. Warranty, Liability, and Termination
+
+11.1. To the maximum extent permitted by applicable law, the Software is provided "AS IS" and "AS AVAILABLE", without warranties of any kind, express or implied.
+
+11.2. The rights holder does not guarantee uninterrupted operation, error-free functionality, compatibility with every environment, or fitness for a particular purpose.
+
+11.3. To the maximum extent permitted by applicable law, the rights holder shall not be liable for indirect, incidental, special, consequential, or punitive damages, or loss of data, profits, business opportunities, or use arising from the Software.
+
+11.4. Nothing in this document excludes liability that cannot legally be excluded under applicable law.
+
+11.5. Permissions granted under this document may be suspended or terminated in accordance with the applicable termination provisions of GOD-SAL.
+
+11.6. Where GOD-SAL provides a cure period or other procedural protection, those provisions remain applicable.
+
+11.7. Upon termination, the Licensee must stop activities that are no longer authorized. Termination does not eliminate obligations or liabilities that arose before termination, to the extent permitted by applicable law.
+
+## 12. Territory, Duration, Governing Terms, and Contact
+
+12.1. **Territory:** This license is intended for worldwide use, subject to applicable laws and legally binding restrictions. No specific country or region is excluded by this document as of its effective date.
+
+12.2. **Duration:** The personal-use permission remains valid unless terminated under GOD-SAL, a separate written agreement, or applicable law.
+
+12.3. **Governing Terms:** GOD-SAL Version 1.0 and this product-specific document govern the permissions granted for the Software. The governing law and competent dispute-resolution forum are reserved for later determination in accordance with GOD-SAL and applicable law.
+
+12.4. **Contact and Permission Requests:**
+
+- Website: https://greatonedeveloper.ir/
+- Email: great.one.developer@gmail.com
+- Official Organization: https://github.com/Great-One-Developer
+- Product Repository: https://github.com/Great-One-Developer/GOD-OpenCode-Manager
+
+12.5. Requests for commercial, organizational, client-facing, redistribution, or other special permissions must be submitted through an official communication channel and expressly approved in writing.
+
+---
+
+**End of GOD OpenCode Manager — Proprietary Software License, Version 0.3**
