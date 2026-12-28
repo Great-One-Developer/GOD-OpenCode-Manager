@@ -169,15 +169,6 @@ Version `1.0.0` is the initial public release.
 The current release provides the desktop application and its core management interface. Some functionality depends on a properly installed and configured OpenCode CLI environment.
 
 ---
-
-## License
-
-No open-source license has been assigned to this repository yet.
-
-Until a license is added, the source code is publicly accessible, but reuse, redistribution, and modification are not automatically granted.
-
----
-
 ## About GOD
 
 **Great One Developer (GOD)** is a software development and AI-focused group working on building practical software products and development tools.
