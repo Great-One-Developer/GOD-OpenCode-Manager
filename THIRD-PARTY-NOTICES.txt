@@ -1,7 +1,6 @@
 # GOD OpenCode Manager — Third-Party Notices
 
-**Document Status:** Draft — Pending Final EXE Distribution Audit  
-**Product:** GOD OpenCode Manager  
+**Document Status:** Release Notice — Dependency Inventory**Product:** GOD OpenCode Manager  
 **Audit Environment:** Python 3.12 on Windows  
 **Dependency Inventory:** Environment inspection performed on 28 December 2026
 
